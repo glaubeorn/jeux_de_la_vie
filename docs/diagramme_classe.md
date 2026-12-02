@@ -1,6 +1,6 @@
 # Diagramme de classes — Jeu de la vie
 
-Tous les namespaces sont imbriqués dans le namespace racine `jdlv` (ex. `jdlv::model::Cell`).
+Tous les namespaces sont imbriqués dans le namespace racine `jdlv` (ex. `jdlv::model::Cellule`).
 
 ```mermaid
 classDiagram
@@ -9,114 +9,114 @@ classDiagram
     namespace model {
         class EtatCellule {
             <<abstract>>
-            +isAlive() bool*
-            +symbol() char*
+            +estVivante() bool*
+            +symbole() char*
         }
         class EtatVivant {
-            +isAlive() bool
-            +symbol() char
+            +estVivante() bool
+            +symbole() char
             +instance()$ const EtatVivant&
         }
         class EtatMort {
-            +isAlive() bool
-            +symbol() char
+            +estVivante() bool
+            +symbole() char
             +instance()$ const EtatMort&
         }
         class Cellule {
-            -const EtatCellule* state
-            -const EtatCellule* nextState
-            +Cellule(state: const EtatCellule*)
-            +isAlive() bool
-            +getState() const EtatCellule&
-            +setState(s: const EtatCellule*) void
-            +prepareNext(rule: const Rule&, aliveNeighbours: int) void
-            +commit() bool
+            -const EtatCellule* etat
+            -const EtatCellule* etatSuivant
+            +Cellule(etat: const EtatCellule*)
+            +estVivante() bool
+            +getEtat() const EtatCellule&
+            +setEtat(e: const EtatCellule*) void
+            +preparerSuivant(regle: const Regle&, VoisinsVivants: int) void
+            +appliquer() bool
         }
-        class Grid {
-            -int rows
-            -int cols
+        class Grille {
+            -int lignes
+            -int colonnes
             -vector~Cellule~ Cellules
-            +Grid(rows: int, cols: int)
-            +getRows() int
-            +getCols() int
-            +getCell(r: int, c: int) Cell&
-            +countAliveNeighbours(r: int, c: int) int
-            +computeNext(rule: const Rule&) void
-            +applyNext() bool
-            +operator==(other: const Grid&) bool
+            +Grille(lignes: int, colonnes: int)
+            +getLignes() int
+            +getColonnes() int
+            +getCellule(l: int, c: int) Cellule&
+            +compteVoisinsVivants(l: int, c: int) int
+            +calculerSuivant(regle: const Regle&) void
+            +appliquerSuivant() bool
+            +operator==(autre: const Grille&) bool
         }
-        class Game {
-            -unique_ptr~Grid~ grid
-            -unique_ptr~Rule~ rule
+        class Jeu {
+            -unique_ptr~Grille~ grille
+            -unique_ptr~Regle~ regle
             -int iteration
             -int maxIterations
             -bool stable
-            +Game(grid, rule, maxIterations: int)
-            +step() bool
-            +isFinished() bool
+            +Jeu(grille, regle, maxIterations: int)
+            +etape() bool
+            +estTermine() bool
             +getIteration() int
-            +getGrid() const Grid&
+            +getGrille() const Grille&
         }
     }
 
     namespace Regles {
         class Regle {
             <<interface>>
-            +nextState(current: const EtatCellule&, aliveNeighbours: int) const EtatCellule*
+            +etatSuivant(courant: const EtatCellule&, VoisinsVivants: int) const EtatCellule*
         }
-        class ConwayRule {
-            +nextState(current: const EtatCellule&, aliveNeighbours: int) const EtatCellule*
+        class RegleConway {
+            +etatSuivant(courant: const EtatCellule&, VoisinsVivants: int) const EtatCellule*
         }
     }
 
     namespace io {
         class GridLoader {
-            +load(path: string) unique_ptr~Grid~
+            +load(path: string) unique_ptr~Grille~
         }
         class GridWriter {
-            +write(grid: const Grid&, path: string) void
+            +write(grid: const Grille&, path: string) void
         }
     }
 
     namespace console {
-        class Runner {
+        class ModeExecution {
             <<interface>>
-            +run(game: Game&) void
+            +lancer(jeu: Jeu&) void
         }
-        class ConsoleRunner {
-            -string outputDir
-            -GridWriter writer
-            +ConsoleRunner(inputPath: string)
-            +run(game: Game&) void
+        class ModeConsole {
+            -string dossierSortie
+            -GridWriter ecrivain
+            +ModeConsole(cheminEntree: string)
+            +lancer(jeu: Jeu&) void
         }
-        class GraphicRunner {
-            -SfmlRenderer renderer
-            -int delayMs
-            +GraphicRunner(rows: int, cols: int, delayMs: int)
-            +run(game: Game&) void
-            -handleEvents() void
+        class ModeGraphique {
+            -AfficheurSfml afficheur
+            -int delaiMs
+            +ModeGraphique(lignes: int, colonnes: int, delaiMs: int)
+            +lancer(jeu: Jeu&) void
+            -gererEvenements() void
         }
-        class SfmlRenderer {
-            -RenderWindow window
-            -int cellSize
-            +SfmlRenderer(rows: int, cols: int, cellSize: int)
-            +isOpen() bool
-            +pollEvent(e: Event&) bool
-            +draw(grid: const Grid&) void
+        class AfficheurSfml {
+            -RenderWindow fenetre
+            -int tailleCellule
+            +AfficheurSfml(lignes: int, colonnes: int, tailleCellule: int)
+            +estOuverte() bool
+            +lireEvenement() optional~Event~
+            +dessiner(grille: const Grille&) void
         }
     }
 
     namespace app {
         class Application {
-            +run(argc: int, argv: char**) int
-            -createRunner(mode: string, path: string, grid: const Grid&) unique_ptr~Runner~
+            +lancer(argc: int, argv: char**) int
+            -creerMode(mode: string, chemin: string, grille: const Grille&) unique_ptr~ModeExecution~
         }
     }
 
     namespace tests {
-        class GameTester {
-            +testAfterIterations(initial: unique_ptr~Grid~, expected: const Grid&, n: int) bool
-            +runAll() void
+        class TesteurJeu {
+            +testerApresIterations(initiale: unique_ptr~Grille~, attendue: const Grille&, n: int) bool
+            +lancerTous() void
         }
     }
 
@@ -124,62 +124,62 @@ classDiagram
     EtatCellule <|-- EtatVivant
     EtatCellule <|-- EtatMort
     Cellule --> "1" EtatCellule : état courant
-    Grid *-- "rows*cols" Cellule
-    Game *-- "1" Grid
-    Game *-- "1" Regle
-    Grid ..> Regle : utilise
-    Regle <|.. ConwayRule
+    Grille *-- "lignes*colonnes" Cellule
+    Jeu *-- "1" Grille
+    Jeu *-- "1" Regle
+    Grille ..> Regle : utilise
+    Regle <|.. RegleConway
     Regle ..> EtatCellule : renvoie
 
-    GridLoader ..> Grid : crée
-    GridWriter ..> Grid : lit
+    GridLoader ..> Grille : crée
+    GridWriter ..> Grille : lit
 
-    Runner <|.. ConsoleRunner
-    Runner <|.. GraphicRunner
-    ConsoleRunner *-- GridWriter
-    GraphicRunner *-- SfmlRenderer
-    Runner ..> Game : pilote
-    SfmlRenderer ..> Grid : affiche
+    ModeExecution <|.. ModeConsole
+    ModeExecution <|.. ModeGraphique
+    ModeConsole *-- GridWriter
+    ModeGraphique *-- AfficheurSfml
+    ModeExecution ..> Jeu : pilote
+    AfficheurSfml ..> Grille : affiche
 
     Application ..> GridLoader
-    Application ..> Game : crée
-    Application ..> Runner : choisit
+    Application ..> Jeu : crée
+    Application ..> ModeExecution : choisit
 
-    GameTester ..> Game
-    GameTester ..> GridLoader
+    TesteurJeu ..> Jeu
+    TesteurJeu ..> GridLoader
 ```
 
 ## Namespaces
 
 | Namespace C++ | Rôle | Classes |
 |---|---|---|
-| `jdlv::model` | Logique métier du jeu de la vie | `EtatCellule`, `EtatVivant`, `EtatMort`, `Cellule`, `Grid`, `Game` |
-| `jdlv::rules` | Règles d'évolution, hiérarchie indépendante | `Rule`, `ConwayRule` |
+| `jdlv::model` | Logique métier du jeu de la vie | `EtatCellule`, `EtatVivant`, `EtatMort`, `Cellule`, `Grille`, `Jeu` |
+| `jdlv::Regles` | Règles d'évolution, hiérarchie indépendante | `Regle`, `RegleConway` |
 | `jdlv::io` | Lecture / écriture des fichiers | `GridLoader`, `GridWriter` |
-| `jdlv::view` | Modes d'exécution et affichage (console, SFML) | `Runner`, `ConsoleRunner`, `GraphicRunner`, `SfmlRenderer` |
+| `jdlv::console` | Modes d'exécution et affichage (console, SFML) | `ModeExecution`, `ModeConsole`, `ModeGraphique`, `AfficheurSfml` |
 | `jdlv::app` | Point d'entrée, choix du mode | `Application` |
-| `jdlv::tests` | Tests unitaires | `GameTester` |
+| `jdlv::tests` | Tests unitaires | `TesteurJeu` |
 
-`model` et `rules` ne dépendent jamais de `view` : la partie graphique est découplée de la logique métier.
+`model` et `Regles` ne dépendent jamais de `console` : la partie graphique est découplée de la logique métier.
 
 ## Justification des choix (lien avec l'énoncé)
 
 | Exigence de l'énoncé | Réponse dans le diagramme |
 |---|---|
-| Jeu, grille, cellules en classes | `Game`, `Grid`, `Cell` |
+| Jeu, grille, cellules en classes | `Jeu`, `Grille`, `Cellule` |
 | État des cellules = hiérarchie + polymorphisme d'héritage | `EtatCellule` abstraite → `EtatVivant`, `EtatMort` (une seule instance partagée par état → efficace) |
-| Règles redéfinissables, hiérarchie indépendante | Interface `Rule` → `ConwayRule` (pattern *Strategy*) |
-| GUI découplée de la logique métier | `Runner` → `ConsoleRunner` / `GraphicRunner`. Aucune classe de `model` ne connaît SFML |
+| Règles redéfinissables, hiérarchie indépendante | Interface `Regle` → `RegleConway` (pattern *Strategy*) |
+| GUI découplée de la logique métier | `ModeExecution` → `ModeConsole` / `ModeGraphique`. Aucune classe de `model` ne connaît SFML |
 | Lecture du fichier d'entrée (taille + matrice 0/1) | `GridLoader` |
-| Mode console : n itérations écrites dans `<fichier>_out` | `ConsoleRunner` + `GridWriter` |
-| Mode graphique, délai entre itérations contrôlable | `GraphicRunner.delayMs` + `SfmlRenderer` (version objet du `main.cpp` fourni) |
-| Arrêt si l'automate n'évolue plus ou après n itérations | `Grid.applyNext()` renvoie `true` si une cellule a changé → `Game.isFinished()` vérifie `stable` ou `iteration >= maxIterations` |
-| Calcul de t → t+1 sans fausser les voisins | Deux phases : `Cell.prepareNext()` pour toute la grille, puis `Cell.commit()` |
-| Tests unitaires (grille attendue + nb d'itérations) | `GameTester.testAfterIterations(initial, expected, n)` + `Grid::operator==` |
+| Mode console : n itérations écrites dans `<fichier>_out` | `ModeConsole` + `GridWriter` |
+| Mode graphique, délai entre itérations contrôlable | `ModeGraphique.delaiMs` + `AfficheurSfml` (version objet du `main.cpp` fourni) |
+| Arrêt si l'automate n'évolue plus ou après n itérations | `Grille.appliquerSuivant()` renvoie `true` si une cellule a changé → `Jeu.estTermine()` vérifie `stable` ou `iteration >= maxIterations` |
+| Calcul de t → t+1 sans fausser les voisins | Deux phases : `Cellule.preparerSuivant()` pour toute la grille, puis `Cellule.appliquer()` |
+| Tests unitaires (grille attendue + nb d'itérations) | `TesteurJeu.testerApresIterations(initiale, attendue, n)` + `Grille::operator==` |
 
 ### Principes SOLID
-- **S** : chargement (`GridLoader`), écriture (`GridWriter`), affichage (`SfmlRenderer`), logique (`Game`/`Grid`) sont séparés.
+- **S** : chargement (`GridLoader`), écriture (`GridWriter`), affichage (`AfficheurSfml`), logique (`Jeu`/`Grille`) sont séparés.
 - **O** : une nouvelle règle ou un nouveau mode = une nouvelle classe, sans modifier l'existant.
-- **L** : tout `CellState`, `Rule`, `Runner` est substituable à sa base.
+- **L** : tout `EtatCellule`, `Regle`, `ModeExecution` est substituable à sa base.
 - **I** : interfaces petites (une ou deux méthodes).
-- **D** : `Game` dépend de `Rule` (abstraction), `Application` dépend de `Runner`.
+- **D** : `Jeu` dépend de `Regle` (abstraction), `Application` dépend de `ModeExecution`.
