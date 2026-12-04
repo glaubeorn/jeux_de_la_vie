@@ -3,17 +3,17 @@
 #include <SFML/Graphics.hpp>
 #include <optional>
 
-namespace jdlv::view
+namespace console
 {
-    class SfmlRenderer
+    class AfficheurSfml
     {
     private:
         sf::RenderWindow fenetre;
-        int cellsize;
+        int tailleCellule;
         void dessinerCellule(int ligne, int colonne);
 
     public:
-        SfmlRenderer(int lignes,int colonnes,int cellsize);
+        AfficheurSfml(int lignes,int colonnes,int tailleCellule);
         bool isOpen() const;
         std::optional<sf::Event> pollEvent();
 

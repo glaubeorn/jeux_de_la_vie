@@ -1,9 +1,9 @@
-#include "SfmlRenderer.hpp"
+#include "AfficheurSfml.hpp"
 
-namespace jdlv::view
+namespace console
 {
-    SfmlRenderer::SfmlRenderer(int lignes, int colonnes, int taille)
-        : cellsize(taille)
+    AfficheurSfml::AfficheurSfml(int lignes, int colonnes, int taille)
+        : tailleCellule(taille)
      {
         fenetre.create(
             sf::VideoMode({
@@ -13,41 +13,41 @@ namespace jdlv::view
             "Jeu de la vie - Thibault et Clovis.B"
         );
     }
-    bool SfmlRenderer::isOpen() const
+    bool AfficheurSfml::isOpen() const
     {
     return fenetre.isOpen();
     }
 
-    std::optional<sf::Event> SfmlRenderer::pollEvent()
+    std::optional<sf::Event> AfficheurSfml::pollEvent()
     {
     return fenetre.pollEvent();
     }
 
-    void SfmlRenderer::close()
+    void AfficheurSfml::close()
     {
     fenetre.close();
     }
 
-    void SfmlRenderer::dessinerCellule(int ligne, int colonne)
+    void AfficheurSfml::dessinerCellule(int ligne, int colonne)
     {
     sf::RectangleShape carre(
-        sf::Vector2f(cellsize - 1.f, cellsize - 1.f)
+        sf::Vector2f(tailleCellule - 1.f, tailleCellule - 1.f)
     );
 
     carre.setPosition(sf::Vector2f(
-        static_cast<float>(colonne * cellsize),
-        static_cast<float>(ligne * cellsize)
+        static_cast<float>(colonne * tailleCellule),
+        static_cast<float>(ligne * tailleCellule)
     ));
 
     fenetre.draw(carre);
     }
 
-    void SfmlRenderer::effacer()
+    void AfficheurSfml::effacer()
     {
     fenetre.clear(sf::Color::Black);
     }
 
-    void SfmlRenderer::afficher()
+    void AfficheurSfml::afficher()
     {
     fenetre.display();
     }
