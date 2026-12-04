@@ -1,5 +1,4 @@
-#include <vector>
-
+#include "../include/model.hpp"
 
 using namespace std;
 
@@ -86,7 +85,7 @@ namespace model{
         Cellule(const EtatCellule* Etat):Etat(Etat){};
         bool isAlive(){
             for(int i=0;i<=sizeof(Etat);i++){
-                cout<<Etat[i];
+                cout << Etat[i];
             }
         };
         const EtatCellule& getEtat(){
@@ -114,14 +113,14 @@ namespace model{
     };
 
     class EtatVivant:public EtatCellule{
-        bool isAlive() {return 1}
+        bool isAlive() {return 1;}
         char symbol(){}
-        const EtatVivant& instance()
+        const EtatVivant& instance();
     };
     class EtatMort:public EtatCellule{
-        bool isAlive() {return 0}
+        bool isAlive() {return 0;}
         char symbol(){}
-        const EtatMort& instance()
+        const EtatMort& instance();
     };
 
 }

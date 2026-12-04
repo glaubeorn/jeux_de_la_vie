@@ -1,7 +1,8 @@
 #pragma once
 
+#include <iostream>
 #include <vector>
-#include "Regle.hpp"
+#include "Regles.hpp"
 
 using namespace std;
 
@@ -11,13 +12,13 @@ namespace model{
 
     class Jeu {
         Grille grille;
-        Regle* regle;
+        Regles::Regle* regle;
         int iteration;
         int maxIteration;
         bool stable;
 
     public:
-        Jeu(Grille grille,Regle regle,int maxIteration);
+        Jeu(Grille grille,Regles::Regle* regle,int maxIteration);
         ~Jeu();
         bool etape();
         bool estTermine();
