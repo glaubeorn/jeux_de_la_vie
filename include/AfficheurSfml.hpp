@@ -3,6 +3,11 @@
 #include <SFML/Graphics.hpp>
 #include <optional>
 
+namespace model
+{
+    class Grille;
+}
+
 namespace console
 {
     class AfficheurSfml
@@ -14,11 +19,11 @@ namespace console
 
     public:
         AfficheurSfml(int lignes,int colonnes,int tailleCellule);
-        bool isOpen() const;
-        std::optional<sf::Event> pollEvent();
-
-        void close();
+        bool estOuverte() const;
+        std::optional<sf::Event> lireEvenement();
+        void fermer();
         void effacer();
         void afficher();
+        void dessiner(const model::Grille& grille);
     };
 }

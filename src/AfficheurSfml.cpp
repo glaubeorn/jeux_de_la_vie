@@ -13,17 +13,17 @@ namespace console
             "Jeu de la vie - Thibault et Clovis.B"
         );
     }
-    bool AfficheurSfml::isOpen() const
+    bool AfficheurSfml::estOuverte() const
     {
     return fenetre.isOpen();
     }
 
-    std::optional<sf::Event> AfficheurSfml::pollEvent()
+    std::optional<sf::Event> AfficheurSfml::lireEvenement()
     {
     return fenetre.pollEvent();
     }
 
-    void AfficheurSfml::close()
+    void AfficheurSfml::fermer()
     {
     fenetre.close();
     }
