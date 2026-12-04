@@ -27,4 +27,28 @@ namespace jdlv::view
     {
     fenetre.close();
     }
+
+    void SfmlRenderer::dessinerCellule(int ligne, int colonne)
+    {
+    sf::RectangleShape carre(
+        sf::Vector2f(cellsize - 1.f, cellsize - 1.f)
+    );
+
+    carre.setPosition(sf::Vector2f(
+        static_cast<float>(colonne * cellsize),
+        static_cast<float>(ligne * cellsize)
+    ));
+
+    fenetre.draw(carre);
+    }
+
+    void SfmlRenderer::effacer()
+    {
+    fenetre.clear(sf::Color::Black);
+    }
+
+    void SfmlRenderer::afficher()
+    {
+    fenetre.display();
+    }
 } 
