@@ -40,7 +40,7 @@ namespace model{
         void calculerSuivant(const Regles::Regle& rule){
             for(int i=0;i<lignes;i++){
                 for(int j=0;j<colonnes;j++){
-                    cellules[i][j].prepareNext(rule,compteVoisinsVivants(i,j));
+                    cellules[i][j].preparerSuivant(rule,compteVoisinsVivants(i,j));
                 }
             }
         };
@@ -50,7 +50,7 @@ namespace model{
             bool changed=false;
             for(int i=0;i<lignes;i++){
                 for(int j=0;j<colonnes;j++){
-                    if(cellules[i][j].applyNext()){
+                    if(cellules[i][j].appliquer()){
                         changed=true;
                     }
                 }

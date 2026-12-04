@@ -14,6 +14,8 @@ namespace io{
     
     class GrilleLoader{
     public:
-        model::Grille load(const string& path,const model::Grille& grille);
+        model::Grille load(const string& path,const model::Grille& grille){
+            
+        };
     };
 }
