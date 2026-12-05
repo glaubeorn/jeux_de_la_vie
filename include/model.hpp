@@ -2,28 +2,52 @@
 
 #include <iostream>
 #include <vector>
-#include "Regles.hpp"
 
 using namespace std;
 
-namespace model{
-    class Grille;
+// Déclaration anticipée : model.hpp n'a besoin que du nom de Regles::Regle
+// (utilisé par pointeur / référence). On n'inclut pas Regles.hpp ici pour
+// éviter l'inclusion circulaire (Regles.hpp inclut déjà model.hpp).
+namespace Regles{
     class Regle;
+}
 
-    class Jeu {
-        Grille grille;
-        Regles::Regle* regle;
-        int iteration;
-        int maxIteration;
-        bool stable;
+namespace model{
 
+    // Les classes sont déclarées dans l'ordre où elles sont utilisées :
+    // EtatCellule -> EtatVivant / EtatMort -> Cellule -> Grille -> Jeu
+
+    class EtatCellule{
     public:
-        Jeu(Grille grille,Regles::Regle* regle,int maxIteration);
-        ~Jeu();
-        bool etape();
-        bool estTermine();
-        int getIteration();
-        const Grille& getGrille();
+        virtual ~EtatCellule() = default;
+        virtual bool estVivant() const = 0;
+        virtual char symbol() const = 0;
+    };
+
+    class EtatVivant:public EtatCellule{
+        bool estVivant() const override;
+        char symbol() const override;
+    public:
+        static const EtatVivant& instance();
+    };
+    class EtatMort:public EtatCellule{
+        bool estVivant() const override;
+        char symbol() const override;
+    public:
+        static const EtatMort& instance();
+    };
+
+    class Cellule{
+    private:
+        const EtatCellule* etat;
+        const EtatCellule* nextState;
+    public:
+        Cellule(const EtatCellule* etat);
+        bool isAlive() const;
+        const EtatCellule& getEtat() const;
+        void setEtat(const EtatCellule* etat);
+        void preparerSuivant(const Regles::Regle& rule,int VoisinsVivants);
+        bool appliquer();
     };
 
     class Grille{
@@ -40,35 +64,26 @@ namespace model{
         int compteVoisinsVivants(int l,int c);
         void calculerSuivant(const Regles::Regle& rule);
         bool appliquerSuivant();
-        bool operator==(const Grille& other){};
+        bool operator==(const Grille& other) const;
     };
 
-    class Cellule{
-    private:
-        const EtatCellule* etat;
-        const EtatCellule* nextState;
+    class Jeu {
+        Grille grille;
+        Regles::Regle* regle;
+        int iteration;
+        int maxIteration;
+        bool stable;
+
     public:
-        Cellule(const EtatCellule* etat);
-        bool isAlive();
-        const EtatCellule& getEtat();
-        void preparerSuivant(const Regles::Regle& rule,int VoisinsVivants);
-        bool appliquer();
-    };
-
-    class EtatCellule{
-    public:
-        virtual bool estVivant();
-        virtual char symbol();
-    };
-
-    class EtatVivant:public EtatCellule{
-        bool estVivant();
-        char symbol();
-        const EtatVivant& instance();
-    };
-    class EtatMort:public EtatCellule{
-        bool estVivant();
-        char symbol();
-        const EtatMort& instance();
+        Jeu(Grille grille,Regles::Regle* regle,int maxIteration);
+        ~Jeu();
+        // le Jeu possède sa règle (delete dans ~Jeu) : on interdit la copie
+        // pour éviter que deux Jeu suppriment la même règle
+        Jeu(const Jeu&) = delete;
+        Jeu& operator=(const Jeu&) = delete;
+        bool etape();
+        bool estTermine();
+        int getIteration();
+        const Grille& getGrille();
     };
 }
