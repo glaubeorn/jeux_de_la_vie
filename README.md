@@ -219,3 +219,9 @@ sequenceDiagram
         end
     end
 ```
+
+
+
+# Diagramme d'activité
+
+![Diagramme d'activité du jeu de la vie](diagramme_activite.svg)
