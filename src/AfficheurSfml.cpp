@@ -51,4 +51,19 @@ namespace console
     {
     fenetre.display();
     }
+
+    void AfficheurSfml::testerDessin()
+    {
+    effacer();
+
+    for (int ligne = 2; ligne < 5; ligne++)
+    {
+    for (int colonne = 3; colonne < 6; colonne++)
+    {
+        dessinerCellule(ligne, colonne);
+    }
+    }
+
+    afficher();
+    }
 } 

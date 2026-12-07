@@ -25,5 +25,6 @@ namespace console
         void effacer();
         void afficher();
         void dessiner(const model::Grille& grille);
+        void testerDessin();
     };
 }
