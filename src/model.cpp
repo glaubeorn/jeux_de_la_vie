@@ -60,9 +60,10 @@ namespace model{
         :lignes(lignes),colonnes(colonnes),
          cellules(lignes,vector<Cellule>(colonnes,Cellule(&EtatMort::instance()))){}
 
-    int Grille::getLignes() {return lignes;}
-    int Grille::getColonnes() {return colonnes;}
+    int Grille::getLignes() const {return lignes;}
+    int Grille::getColonnes() const {return colonnes;}
     Cellule& Grille::getCellule(int l,int c) {return cellules[l][c];}
+    const Cellule& Grille::getCellule(int l,int c) const {return cellules[l][c];}
 
     int Grille::compteVoisinsVivants(int l,int c){
         int VoisinsVivant=0;
