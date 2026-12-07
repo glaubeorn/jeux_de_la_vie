@@ -1,4 +1,4 @@
-#include "ModeGraphique.hpp"
+#include "../include/console.hpp"
 
 namespace console
 {

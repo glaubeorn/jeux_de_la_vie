@@ -1,4 +1,4 @@
-#include "AfficheurSfml.hpp"
+#include "../include/console.hpp"
 
 namespace console
 {
