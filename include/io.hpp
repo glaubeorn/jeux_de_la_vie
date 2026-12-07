@@ -9,13 +9,11 @@ using namespace std;
 namespace io{
     class GrilleWriter{
     public:
-        void write(const model::Grille& grille,const std::string& filename);
+        void write(const model::Grille& grille,const string& path);
     };
-    
+
     class GrilleLoader{
     public:
-        model::Grille load(const string& path,const model::Grille& grille){
-            
-        };
+        model::Grille load(const string& path);
     };
 }

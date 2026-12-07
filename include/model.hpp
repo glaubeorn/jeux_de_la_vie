@@ -2,15 +2,11 @@
 
 #include <iostream>
 #include <vector>
+#include "Regles.hpp"
 
 using namespace std;
 
-// Déclaration anticipée : model.hpp n'a besoin que du nom de Regles::Regle
-// (utilisé par pointeur / référence). On n'inclut pas Regles.hpp ici pour
-// éviter l'inclusion circulaire (Regles.hpp inclut déjà model.hpp).
-namespace Regles{
-    class Regle;
-}
+
 
 namespace model{
 
@@ -57,9 +53,10 @@ namespace model{
         vector<vector<Cellule>> cellules;
     public:
         Grille(int lignes,int colonnes);
-        int getLignes();
-        int getColonnes();
+        int getLignes() const;
+        int getColonnes() const;
         Cellule& getCellule(int l,int c);
+        const Cellule& getCellule(int l,int c) const;   // version lecture seule (grille const)
 
         int compteVoisinsVivants(int l,int c);
         void calculerSuivant(const Regles::Regle& rule);
