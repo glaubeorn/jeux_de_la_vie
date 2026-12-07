@@ -1,4 +1,5 @@
 #include "../include/model.hpp"
+#include "../include/Regles.hpp"   // nécessaire pour appeler rule.nextState(...)
 
 using namespace std;
 

@@ -2,7 +2,12 @@
 
 #include <iostream>
 #include <vector>
-#include "Regles.hpp"
+// Déclaration anticipée : model.hpp n'a besoin que du NOM de Regles::Regle
+// (utilisé par pointeur / référence). Inclure Regles.hpp ici créerait une
+// inclusion circulaire, car Regles.hpp inclut déjà model.hpp.
+namespace Regles{
+    class Regle;
+}
 
 
 
@@ -48,7 +53,7 @@ namespace model{
     private:
         int lignes;
         int colonnes;
-        vector<vector<Cellule>> cellules;
+        std::vector<std::vector<Cellule>> cellules;
     public:
         Grille(int lignes,int colonnes);
         int getLignes() const;
