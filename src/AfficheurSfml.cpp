@@ -13,17 +13,17 @@ namespace console
             "Jeu de la vie - Thibault et Clovis.B"
         );
     }
-    bool AfficheurSfml::isOpen() const
+    bool AfficheurSfml::estOuverte() const
     {
     return fenetre.isOpen();
     }
 
-    std::optional<sf::Event> AfficheurSfml::pollEvent()
+    std::optional<sf::Event> AfficheurSfml::lireEvenement()
     {
     return fenetre.pollEvent();
     }
 
-    void AfficheurSfml::close()
+    void AfficheurSfml::fermer()
     {
     fenetre.close();
     }
@@ -50,5 +50,23 @@ namespace console
     void AfficheurSfml::afficher()
     {
     fenetre.display();
+    }
+
+    void AfficheurSfml::dessiner(const model::Grille& grille)
+    {
+    effacer();
+
+    for (int ligne = 0; ligne < grille.getLignes(); ligne++)
+    {
+        for (int colonne = 0; colonne < grille.getColonnes(); colonne++)
+        {
+            if (grille.getCellule(ligne, colonne).isAlive())
+            {
+                dessinerCellule(ligne, colonne);
+            }
+        }
+    }
+
+    afficher();
     }
 } 

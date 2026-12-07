@@ -4,8 +4,6 @@
 #include <vector>
 #include "Regles.hpp"
 
-using namespace std;
-
 
 
 namespace model{
