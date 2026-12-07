@@ -2,6 +2,8 @@
 
 #include <SFML/Graphics.hpp>
 #include <optional>
+#include <string>
+#include "io.hpp"
 
 namespace model
 {
@@ -32,13 +34,25 @@ namespace console
     void dessiner(const model::Grille& grille);
     };
 
-    // ModeExecution doit être déclarée AVANT ModeGraphique, qui en hérite
+    // ModeExecution doit etre déclaré AVANT ModeGraphique, qui en hérite
     class ModeExecution
     {
     public:
         virtual ~ModeExecution() = default;
 
         virtual void lancer(model::Jeu& jeu) = 0;
+    };
+
+    class ModeConsole : public ModeExecution
+    {
+    private:
+    std::string dossierSortie;
+    io::GrilleWriter ecrivain;
+
+    public:
+    ModeConsole(const std::string& cheminEntree);
+
+    void lancer(model::Jeu& jeu) override;
     };
 
     class ModeGraphique : public ModeExecution

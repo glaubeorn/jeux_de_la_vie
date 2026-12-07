@@ -40,4 +40,16 @@ namespace console
         afficheur.dessiner(jeu.getGrille());
     }
     }
+
+    class ModeConsole : public ModeExecution
+    {
+    private:
+    std::string dossierSortie;
+    io::GrilleWriter ecrivain;
+
+    public:
+    ModeConsole(const std::string& cheminEntree);
+
+    void lancer(model::Jeu& jeu) override;
+    };
 }
