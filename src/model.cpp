@@ -1,5 +1,4 @@
 #include "../include/model.hpp"
-#include "../include/Regles.hpp"
 
 using namespace std;
 

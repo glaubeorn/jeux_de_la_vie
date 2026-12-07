@@ -4,12 +4,8 @@
 #include <optional>
 #include <string>
 #include "io.hpp"
+#include "model.hpp"
 
-namespace model
-{
-    class Jeu;
-    class Grille;
-}
 
 namespace console
 {

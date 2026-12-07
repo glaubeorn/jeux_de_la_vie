@@ -1,5 +1,4 @@
 #include "../include/console.hpp"
-#include "../include/model.hpp"
 
 namespace console
 {
