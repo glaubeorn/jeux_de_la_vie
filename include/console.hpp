@@ -30,7 +30,6 @@ namespace console
     void afficher();
 
     void dessiner(const model::Grille& grille);
-    void testerDessin();
     };
 
     // ModeExecution doit être déclarée AVANT ModeGraphique, qui en hérite

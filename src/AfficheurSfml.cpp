@@ -1,4 +1,5 @@
 #include "../include/console.hpp"
+#include "../include/model.hpp"
 
 namespace console
 {
@@ -52,16 +53,19 @@ namespace console
     fenetre.display();
     }
 
-    void AfficheurSfml::testerDessin()
+    void AfficheurSfml::dessiner(const model::Grille& grille)
     {
     effacer();
 
-    for (int ligne = 2; ligne < 5; ligne++)
+    for (int ligne = 0; ligne < grille.getLignes(); ligne++)
     {
-    for (int colonne = 3; colonne < 6; colonne++)
-    {
-        dessinerCellule(ligne, colonne);
-    }
+        for (int colonne = 0; colonne < grille.getColonnes(); colonne++)
+        {
+            if (grille.getCellule(ligne, colonne).isAlive())
+            {
+                dessinerCellule(ligne, colonne);
+            }
+        }
     }
 
     afficher();

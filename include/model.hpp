@@ -2,7 +2,11 @@
 
 #include <iostream>
 #include <vector>
-#include "Regles.hpp"
+
+namespace Regles
+{
+    class Regle;
+}
 
 using namespace std;
 

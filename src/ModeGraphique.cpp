@@ -1,4 +1,5 @@
 #include "../include/console.hpp"
+#include "../include/model.hpp"
 
 namespace console
 {
@@ -16,6 +17,27 @@ namespace console
         {
             afficheur.fermer();
         }
+    }
+    }
+
+    void ModeGraphique::lancer(model::Jeu& jeu)
+    {
+    afficheur.dessiner(jeu.getGrille());
+
+    while (afficheur.estOuverte() && !jeu.estTermine())
+    {
+        gererEvenements();
+
+        if (!afficheur.estOuverte())
+        {
+            break;
+        }
+
+        sf::sleep(sf::milliseconds(delaiMs));
+
+        jeu.etape();
+
+        afficheur.dessiner(jeu.getGrille());
     }
     }
 }
