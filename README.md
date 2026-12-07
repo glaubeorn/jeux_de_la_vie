@@ -188,21 +188,21 @@ classDiagram
 ```mermaid
 sequenceDiagram
     participant ModeGraphique
-    participant AfficheurSfml
+    participant AfficheurSFML
     participant Jeu
     participant Grille
 
     Note over ModeGraphique: lancer(jeu)
     ModeGraphique->>Jeu: getGrille()
     Jeu-->>ModeGraphique: grille de départ
-    ModeGraphique->>AfficheurSfml: dessiner(grille)
+    ModeGraphique->>AfficheurSFML: dessiner(grille)
 
     loop Tant que la fenêtre est ouverte et que le jeu continue
         ModeGraphique->>ModeGraphique: gererEvenements()
         loop Evénements en attente
-            ModeGraphique->>AfficheurSfml: lireEvenement()
+            ModeGraphique->>AfficheurSFML: lireEvenement()
             opt Clic sur la croix
-                ModeGraphique->>AfficheurSfml: fermer()
+                ModeGraphique->>AfficheurSFLM: fermer()
             end
         end
 
@@ -215,7 +215,7 @@ sequenceDiagram
 
             ModeGraphique->>Jeu: getGrille()
             Jeu-->>ModeGraphique: grille mise à jour
-            ModeGraphique->>AfficheurSfml: dessiner(grille)
+            ModeGraphique->>AfficheurSFML: dessiner(grille)
         end
     end
 ```
