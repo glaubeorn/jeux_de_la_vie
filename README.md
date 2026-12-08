@@ -184,3 +184,44 @@ classDiagram
 - **L** : tout `EtatCellule`, `Regle`, `ModeExecution` est substituable à sa base.
 - **I** : interfaces petites (une ou deux méthodes).
 - **D** : `Jeu` dépend de `Regle` (abstraction), `Application` dépend de `ModeExecution`.
+
+```mermaid
+sequenceDiagram
+    participant ModeGraphique
+    participant AfficheurSFML
+    participant Jeu
+    participant Grille
+
+    Note over ModeGraphique: lancer(jeu)
+    ModeGraphique->>Jeu: getGrille()
+    Jeu-->>ModeGraphique: grille de départ
+    ModeGraphique->>AfficheurSFML: dessiner(grille)
+
+    loop Tant que la fenêtre est ouverte et que le jeu continue
+        ModeGraphique->>ModeGraphique: gererEvenements()
+        loop Evénements en attente
+            ModeGraphique->>AfficheurSFML: lireEvenement()
+            opt Clic sur la croix
+                ModeGraphique->>AfficheurSFLM: fermer()
+            end
+        end
+
+        opt Si la fenêtre est encore ouverte
+            Note over ModeGraphique: Pause de delaiMs
+            ModeGraphique->>Jeu: etape()
+            Jeu->>Grille: calculerSuivant(regle)
+            Jeu->>Grille: appliquerSuivant()
+            Grille-->>Jeu: vrai si au moins une cellule a changé
+
+            ModeGraphique->>Jeu: getGrille()
+            Jeu-->>ModeGraphique: grille mise à jour
+            ModeGraphique->>AfficheurSFML: dessiner(grille)
+        end
+    end
+```
+
+
+
+# Diagramme d'activité
+
+![Diagramme d'activité du jeu de la vie](diagramme_activite.svg)
