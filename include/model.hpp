@@ -2,9 +2,7 @@
 
 #include <iostream>
 #include <vector>
-// Déclaration anticipée : model.hpp n'a besoin que du NOM de Regles::Regle
-// (utilisé par pointeur / référence). Inclure Regles.hpp ici créerait une
-// inclusion circulaire, car Regles.hpp inclut déjà model.hpp.
+
 namespace Regles{
     class Regle;
 }
